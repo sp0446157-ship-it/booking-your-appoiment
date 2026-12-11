@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    
+<!-- APPOINTMENT BOOKING -->
+<section class="booking" id="contact">
+
+    <p class="small-title">BOOK YOUR VISIT</p>
+    <h2>Book Your Appointment</h2>
+
+    <p>Fill the form and book your beauty session.</p>
+
+    <form id="bookingForm">
+
+        <input type="text" id="customerName"
+        placeholder="Enter Your Full Name" required>
+
+        <input type="tel" id="customerPhone"
+        placeholder="Enter Mobile Number"
+        pattern="[0-9]{10}" maxlength="10" required>
+
+        <select id="service" required>
+            <option value="">Select Your Service</option>
+            <option>Bridal Makeup</option>
+            <option>Hair Styling</option>
+            <option>Facial & Skincare</option>
+            <option>Nail Art</option>
+            <option>Mehndi Design</option>
+        </select>
+
+        <label for="appointmentDate">Appointment Date</label>
+        <input type="date" id="appointmentDate" required>
+
+        <button type="submit" class="main-btn">
+            Book On WhatsApp
+        </button>
+
+    </form>
+
+</section>
+
+<script>
+const dateInput = document.getElementById("appointmentDate");
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const service = document.getElementById("service").value;
+    const date = dateInput.value;
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Please enter a valid 10-digit mobile number.");
+        return;
+    }
+
+    // Replace with your WhatsApp number
+    const parlourNumber = "91XXXXXXXXXX";
+
+    if (!/^91[0-9]{10}$/.test(parlourNumber)) {
+        alert("Please add the parlour WhatsApp number in the code.");
+        return;
+    }
+
+    const message =
+`🌸 SHRAVAN BEAUTY PARLOUR 🌸
+
+New Appointment Booking
+
+Customer Name: ${name}
+Mobile Number: ${phone}
+Service: ${service}
+Appointment Date: ${date}
+
+Thank you!`;
+
+    const url = "https://wa.me/" + parlourNumber +
+    "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+});
+</script>
+
+</body>
+</html>
